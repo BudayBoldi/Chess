@@ -1127,6 +1127,11 @@ do {
 } while(counter != 9);
 
 function HighLight(arr) {
+    // Zzz
+    lephet.forEach(function(item) { 
+        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+    });
+
     if (["♕", "♙", "♖", "♗", "♘", "♔"].includes(x.innerHTML)) {
         if (!light) {
             arr.forEach(function(item) {
@@ -1139,9 +1144,7 @@ function HighLight(arr) {
                             document.getElementById(key).style.backgroundColor = value; 
                         }); 
                         ogbg = new Object(); 
-                        arr.forEach(function(item) {
-                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                        });
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                     }
                 }
             });
@@ -1160,9 +1163,7 @@ function HighLight(arr) {
                             document.getElementById(key).style.backgroundColor = value; 
                         }); 
                         ogbg = new Object(); 
-                        arr.forEach(function(item) {
-                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                        });
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                     }
                 }
             });
@@ -1180,9 +1181,7 @@ function HighLight(arr) {
                             document.getElementById(key).style.backgroundColor = value; 
                         }); 
                         ogbg = new Object(); 
-                        arr.forEach(function(item) {
-                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                        });
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                     }
                 }
             });
@@ -1201,9 +1200,7 @@ function HighLight(arr) {
                             document.getElementById(key).style.backgroundColor = value; 
                         }); 
                         ogbg = new Object(); 
-                        arr.forEach(function(item) {
-                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                        });
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                     }
                 }
             });
@@ -1220,9 +1217,7 @@ function HighLight(arr) {
                         document.getElementById(key).style.backgroundColor = value; 
                     }); 
                     ogbg = new Object(); 
-                    arr.forEach(function(item) {
-                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                    });
+                    document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                 }
             });
         } else {
@@ -1239,9 +1234,7 @@ function HighLight(arr) {
                         document.getElementById(key).style.backgroundColor = value; 
                     }); 
                     ogbg = new Object(); 
-                    arr.forEach(function(item) {
-                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
-                    });
+                    document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
                 }
             });
         }
