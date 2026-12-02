@@ -1,6 +1,11 @@
 function ShowMoves(from) {
     x = document.getElementById(from);
 
+    Object.entries(ogbg).forEach(([key, value]) => {
+        document.getElementById(key).style.backgroundColor = value;
+    });
+    ogbg = new Object();
+
     switch (x.innerHTML) {
         case '♙':
             var name = "WP";
