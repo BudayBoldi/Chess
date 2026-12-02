@@ -1067,13 +1067,14 @@ const lephet = [
     "A8", "B8","C8","D8","E8","F8","G8","H8"
 ];
 let counter = 1;
-var timer = false;
+var light = false;
+var ogbg = new Object();
 
 do {
     if (counter %2 != 0) {
         wchars.forEach(function(item) {
             let wchar = document.getElementById(item + counter);
-            wchar.onclick = function () { ShowMoves(this.id) };
+            wchar.onclick = function () { ShowMoves(this.id) }
             wchar.style.cssText = "float: left;width: 40px;height: 40px;background-color: #d3d7cf;font-size: 25px;text-align: center;display: table-cell;vertical-align: middle";
             objKeys.forEach(function(name) {
                 if (layout[name]['start'].includes(item + counter)) {
@@ -1084,7 +1085,7 @@ do {
         });
         bchars.forEach(function(item) {
             let bchar = document.getElementById(item + counter);
-            bchar.onclick = function () { ShowMoves(this.id) };
+            bchar.onclick = function () { ShowMoves(this.id) }
             bchar.style.cssText = "float: left;width: 40px;height: 40px;background-color: #75507b;font-size: 25px;text-align: center;display: table-cell;vertical-align: middle";
             objKeys.forEach(function(name) {
                 if (layout[name]['start'].includes(item + counter)) {
@@ -1096,7 +1097,7 @@ do {
     } else {
         wchars.forEach(function(item) {
             let wchar = document.getElementById(item + counter);
-            wchar.onclick = function () { ShowMoves(this.id) };
+            wchar.onclick = function () { ShowMoves(this.id) }
             wchar.style.cssText = "float: left;width: 40px;height: 40px;background-color: #75507b;font-size: 25px;text-align: center;display: table-cell;vertical-align: middle";
             objKeys.forEach(function(name) {
                 if (layout[name]['start'].includes(item + counter)) {
@@ -1107,7 +1108,7 @@ do {
         });
         bchars.forEach(function(item) {
             let bchar = document.getElementById(item + counter);
-            bchar.onclick = function () { ShowMoves(this.id) };
+            bchar.onclick = function () { ShowMoves(this.id) }
             bchar.style.cssText = "float: left;width: 40px;height: 40px;background-color: #d3d7cf;font-size: 25px;text-align: center;display: table-cell;vertical-align: middle";
             objKeys.forEach(function(name) {
                 if (layout[name]['start'].includes(item + counter)) {
@@ -1122,54 +1123,129 @@ do {
 
 function HighLight(arr) {
     if (["♕", "♙", "♖", "♗", "♘", "♔"].includes(x.innerHTML)) {
-        arr.forEach(function(item) {
-            if (!["♕", "♙", "♖", "♗", "♘", "♔"].includes(document.getElementById(item).innerHTML)) {
-                let ogbg = document.getElementById(item).style.backgroundColor;
-                document.getElementById(item).style.backgroundColor = "LightBlue";
-                document.getElementById(item).onclick = function () { Clicked(this.id); timer=true };
-                setTimeout(() => {
-                    if (ogbg != "lightblue") {
-                        document.getElementById(item).style.backgroundColor = ogbg;
+        if (!light) {
+            arr.forEach(function(item) {
+                if (!["♕", "♙", "♖", "♗", "♘", "♔"].includes(document.getElementById(item).innerHTML)) {
+                    ogbg[item] = document.getElementById(item).style.backgroundColor;
+                    document.getElementById(item).style.backgroundColor = "LightBlue";
+                    document.getElementById(item).onclick = function () { 
+                        Clicked(this.id); 
+                        Object.entries(ogbg).forEach(([key, value]) => { 
+                            document.getElementById(key).style.backgroundColor = value; 
+                        }); 
+                        ogbg = new Object(); 
+                        arr.forEach(function(item) {
+                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                        });
                     }
-                    document.getElementById(item).onclick = function () { ShowMoves(this.id) };
-                }, 2000);
-                timer = false;
-            }
-        });
-    } else if (["♛", "♟", "♜", "♝", "♞", "♚"].includes(x.innerHTML)) {
-        arr.forEach(function(item) {
-            if (!["♛", "♟", "♜", "♝", "♞", "♚"].includes(document.getElementById(item).innerHTML)) {
-                let ogbg = document.getElementById(item).style.backgroundColor;
-                document.getElementById(item).style.backgroundColor = "LightBlue";
-                document.getElementById(item).onclick = function () { Clicked(this.id); timer=true };
-                setTimeout(() => {
-                    if (ogbg != "lightblue") {
-                        document.getElementById(item).style.backgroundColor = ogbg;
-                    }
-                    document.getElementById(item).onclick = function () { ShowMoves(this.id) };
-                }, 2000);
-                timer = false;
-            }
-        });
-    } else {
-        arr.forEach(function(item) {
-            let ogbg = document.getElementById(item).style.backgroundColor;
-            document.getElementById(item).style.backgroundColor = "LightBlue";
-            document.getElementById(item).onclick = function () { Clicked(this.id); timer=true };
-            setTimeout(() => {
-                if (ogbg != "lightblue") {
-                    document.getElementById(item).style.backgroundColor = ogbg;
                 }
-                document.getElementById(item).onclick = function () { ShowMoves(this.id) };
-            }, 2000);
-            timer = false;
-        });
+            });
+        } else {
+            Object.entries(ogbg).forEach(([key, value]) => {
+                document.getElementById(key).style.backgroundColor = value;
+            });
+
+            arr.forEach(function(item) {
+                if (!["♕", "♙", "♖", "♗", "♘", "♔"].includes(document.getElementById(item).innerHTML)) {
+                    ogbg[item] = document.getElementById(item).style.backgroundColor;
+                    document.getElementById(item).style.backgroundColor = "LightBlue";
+                    document.getElementById(item).onclick = function () { 
+                        Clicked(this.id); 
+                        Object.entries(ogbg).forEach(([key, value]) => { 
+                            document.getElementById(key).style.backgroundColor = value; 
+                        }); 
+                        ogbg = new Object(); 
+                        arr.forEach(function(item) {
+                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                        });
+                    }
+                }
+            });
+        }
+        light = true;
+    } else if (["♛", "♟", "♜", "♝", "♞", "♚"].includes(x.innerHTML)) {
+        if (!light) {
+            arr.forEach(function(item) {
+                if (!["♛", "♟", "♜", "♝", "♞", "♚"].includes(document.getElementById(item).innerHTML)) {
+                    ogbg[item] = document.getElementById(item).style.backgroundColor;
+                    document.getElementById(item).style.backgroundColor = "LightBlue";
+                    document.getElementById(item).onclick = function () { 
+                        Clicked(this.id); 
+                        Object.entries(ogbg).forEach(([key, value]) => { 
+                            document.getElementById(key).style.backgroundColor = value; 
+                        }); 
+                        ogbg = new Object(); 
+                        arr.forEach(function(item) {
+                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                        });
+                    }
+                }
+            });
+        } else {
+            Object.entries(ogbg).forEach(([key, value]) => {
+                document.getElementById(key).style.backgroundColor = value;
+            });
+
+            arr.forEach(function(item) {
+                if (!["♛", "♟", "♜", "♝", "♞", "♚"].includes(document.getElementById(item).innerHTML)) {
+                    ogbg[item] = document.getElementById(item).style.backgroundColor;
+                    document.getElementById(item).style.backgroundColor = "LightBlue";
+                    document.getElementById(item).onclick = function () { 
+                        Clicked(this.id); 
+                        Object.entries(ogbg).forEach(([key, value]) => { 
+                            document.getElementById(key).style.backgroundColor = value; 
+                        }); 
+                        ogbg = new Object(); 
+                        arr.forEach(function(item) {
+                            document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                        });
+                    }
+                }
+            });
+        }
+        light = true;
+    } else {
+        if (!light) {
+            arr.forEach(function(item) {
+                ogbg[item] = document.getElementById(item).style.backgroundColor;
+                document.getElementById(item).style.backgroundColor = "LightBlue";
+                document.getElementById(item).onclick = function () { 
+                    Clicked(this.id); 
+                    Object.entries(ogbg).forEach(([key, value]) => { 
+                        document.getElementById(key).style.backgroundColor = value; 
+                    }); 
+                    ogbg = new Object(); 
+                    arr.forEach(function(item) {
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                    });
+                }
+            });
+        } else {
+            Object.entries(ogbg).forEach(([key, value]) => {
+                document.getElementById(key).style.backgroundColor = value;
+            });
+
+            arr.forEach(function(item) {
+                ogbg[item] = document.getElementById(item).style.backgroundColor;
+                document.getElementById(item).style.backgroundColor = "LightBlue";
+                document.getElementById(item).onclick = function () { 
+                    Clicked(this.id); 
+                    Object.entries(ogbg).forEach(([key, value]) => { 
+                        document.getElementById(key).style.backgroundColor = value; 
+                    }); 
+                    ogbg = new Object(); 
+                    arr.forEach(function(item) {
+                        document.getElementById(item).onclick = function () { ShowMoves(this.id) } 
+                    });
+                }
+            });
+        }
+        light = true;
     }
 }
 
 function Clicked(to) {
-    if (!timer) {
-        document.getElementById(to).innerHTML = x.innerHTML;
-        x.innerHTML = "";
-    }
+    document.getElementById(to).innerHTML = x.innerHTML;
+    x.innerHTML = "";
+    light = false;
 }
